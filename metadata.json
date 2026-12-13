@@ -1,0 +1,8 @@
+{
+  "name": "Salão Virar de Beleza",
+  "description": "Plataforma institucional e sistema integrado de gestão e agendamentos para o Salão Virar de Beleza.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "entities": {
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Configurações públicas institucionais e de atendimento do salão.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "logoUrl": { "type": "string", "maxLength": 500000 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 120 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "openingHours": { "type": "string", "maxLength": 500 },
+        "currency": { "type": "string", "maxLength": 10 },
+        "bookingNotice": { "type": "string", "maxLength": 600 },
+        "cancellationHoursRule": { "type": "number" },
+        "aboutStory": { "type": "string", "maxLength": 3000 },
+        "aboutMission": { "type": "string", "maxLength": 1000 },
+        "aboutVision": { "type": "string", "maxLength": 1000 },
+        "aboutValues": { "type": "string", "maxLength": 1500 },
+        "aboutPhilosophy": { "type": "string", "maxLength": 1500 },
+        "aboutDifferentials": { "type": "string", "maxLength": 1500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "address", "phone", "whatsapp", "email", "currency"]
+    },
+    "FinancialSettings": {
+      "title": "FinancialSettings",
+      "description": "Dados bancários e fiscais privados do salão, acessíveis apenas ao Super Admin.",
+      "type": "object",
+      "properties": {
+        "iban": { "type": "string", "maxLength": 64 },
+        "bankName": { "type": "string", "maxLength": 120 },
+        "accountHolder": { "type": "string", "maxLength": 160 },
+        "swiftBic": { "type": "string", "maxLength": 32 },
+        "taxId": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["iban", "bankName", "accountHolder"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Utilizador e colaborador autenticado com controlo de funções RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "username": { "type": "string", "maxLength": 60 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "photoUrl": { "type": "string", "maxLength": 500000 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "gestor", "operador", "cliente"] },
+        "customPermissions": { "type": "array" },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "admittedAt": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "role", "status"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Perfil público e operacional de um profissional da equipa.",
+      "type": "object",
+      "properties": {
+        "userUid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 1000 },
+        "photoUrl": { "type": "string", "maxLength": 500000 },
+        "serviceIds": { "type": "array" },
+        "available": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "startHour": { "type": "string", "maxLength": 10 },
+        "endHour": { "type": "string", "maxLength": 10 },
+        "workingDays": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "specialty", "available", "status"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Categoria do catálogo de serviços do salão.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "active"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Serviço prestado pelo salão com preço, duração e disponibilidade.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "categoryId": { "type": "string", "maxLength": 128 },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "price": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "photoUrl": { "type": "string", "maxLength": 500000 },
+        "available": { "type": "boolean" },
+        "popular": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "categoryId", "price", "durationMinutes", "available"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Registo de cliente do salão com dados de contacto protegidos.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "userUid": { "type": "string", "maxLength": 128 },
+        "totalVisits": { "type": "number" },
+        "lastVisitDate": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "phone"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Agendamento de atendimento com código de referência e controlo de estado.",
+      "type": "object",
+      "properties": {
+        "referenceCode": { "type": "string", "maxLength": 32 },
+        "serviceId": { "type": "string", "maxLength": 128 },
+        "serviceName": { "type": "string", "maxLength": 140 },
+        "servicePrice": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "employeeId": { "type": "string", "maxLength": 128 },
+        "employeeName": { "type": "string", "maxLength": 120 },
+        "employeeUserUid": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "startMinutes": { "type": "number" },
+        "endMinutes": { "type": "number" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 40 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["pendente", "confirmado", "em_atendimento", "concluido", "cancelado"] },
+        "paymentStatus": { "type": "string", "enum": ["pendente", "pago"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceCode", "serviceId", "serviceName", "employeeId", "date", "startTime", "startMinutes", "endMinutes", "customerName", "customerPhone", "status"]
+    },
+    "BookingSlot": {
+      "title": "BookingSlot",
+      "description": "Bloqueio público de disponibilidade horária sem exposição de dados pessoais.",
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "employeeId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 20 },
+        "startMinutes": { "type": "number" },
+        "endMinutes": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appointmentId", "employeeId", "date", "startMinutes", "endMinutes", "active"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Registo financeiro de pagamento associado a atendimento.",
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "referenceCode": { "type": "string", "maxLength": 32 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "serviceName": { "type": "string", "maxLength": 140 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["numerario", "multibanco", "mbway", "transferencia", "cartao"] },
+        "status": { "type": "string", "enum": ["confirmado", "estornado"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "recordedByUid": { "type": "string", "maxLength": 128 },
+        "recordedByName": { "type": "string", "maxLength": 120 },
+        "paidAt": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["amount", "method", "status", "recordedByUid", "paidAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Registo financeiro de despesa operacional do salão.",
+      "type": "object",
+      "properties": {
+        "description": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["produtos", "renda", "salarios", "marketing", "equipamento", "outros"] },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "recordedByUid": { "type": "string", "maxLength": 128 },
+        "recordedByName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["description", "category", "amount", "date", "recordedByUid"]
+    },
+    "GalleryImage": {
+      "title": "GalleryImage",
+      "description": "Fotografia otimizada de trabalho realizado para exibição na galeria.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 500000 },
+        "description": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "imageUrl", "featured", "published"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Testemunho de cliente verificado para exibição institucional.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "maxLength": 120 },
+        "serviceTaken": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "maxLength": 800 },
+        "rating": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "serviceTaken", "quote", "rating", "published"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Mensagem enviada através do formulário de contacto do website.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["nova", "lida", "respondida"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "subject", "message", "status"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Registo imutável de auditoria para ações administrativas e financeiras.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "maxLength": 100 },
+        "targetType": { "type": "string", "maxLength": 80 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "action", "targetType"]
+    }
+  },
+  "firestore": {
+    "/settings/business": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Configurações públicas do website e atendimento."
+    },
+    "/settings/financial": {
+      "schema": { "$ref": "#/entities/FinancialSettings" },
+      "description": "Configurações bancárias privadas (IBAN) restritas ao Super Admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Contas de utilizadores, colaboradores e papéis RBAC."
+    },
+    "/employees/{employeeId}": {
+      "schema": { "$ref": "#/entities/Employee" },
+      "description": "Perfis públicos de profissionais da equipa."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Categorias de serviços."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Catálogo de serviços e preços."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Base de dados protegida de clientes."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Agendamentos e histórico de atendimentos."
+    },
+    "/bookingSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/BookingSlot" },
+      "description": "Slots de disponibilidade pública sem dados pessoais."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Registos financeiros de receitas e pagamentos."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Registos financeiros de despesas."
+    },
+    "/gallery/{imageId}": {
+      "schema": { "$ref": "#/entities/GalleryImage" },
+      "description": "Galeria dinâmica de trabalhos realizados."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Testemunhos de clientes."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Mensagens recebidas pelo formulário de contactos."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Registos imutáveis de auditoria."
+    }
+  }
+}
